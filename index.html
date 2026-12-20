@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MindScore AI | Digital lifestyle and wellness estimate</title>
+  <meta name="description" content="MindScore AI estimates a mental health score from your social media use, study habits, sleep and stress.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#home" class="logo" aria-label="MindScore AI home">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#14213d"/><path d="M8 17h4l2-6 4 11 2-5h4" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>MindScore <b>AI</b></span>
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+      <nav class="nav__links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#how">How It Works</a>
+        <a href="#predict" class="btn btn--small">Predict Score</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1>Understand Your Digital Lifestyle. Explore Your Mental Wellness.</h1>
+          <p class="lead">Answer 12 quick questions about your screen time, studies, sleep and stress. Our trained model returns an estimated mental health score in seconds.</p>
+          <div class="hero__cta">
+            <a href="#predict" class="btn">Predict My Score</a>
+            <a href="#how" class="btn btn--ghost">How It Works</a>
+          </div>
+          <p class="hero__note">Private by design. Your answers are sent only to the prediction service you run.</p>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <svg viewBox="0 0 400 400" class="orbit">
+            <circle cx="200" cy="200" r="170" class="o1"/><circle cx="200" cy="200" r="125" class="o2"/><circle cx="200" cy="200" r="80" class="o3"/>
+            <path d="M70 215h60l25-70 45 130 30-75 25 40h75" class="pulse"/>
+            <circle cx="200" cy="30" r="9" fill="#6366f1"/><circle cx="345" cy="270" r="9" fill="#2dd4bf"/><circle cx="60" cy="280" r="9" fill="#14213d"/>
+          </svg>
+          <div class="chip chip--a">Sleep <b>7.0 h</b></div>
+          <div class="chip chip--b">Screen time <b>5.5 h</b></div>
+          <div class="chip chip--c">Activity <b>1.0 h</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about">
+        <h2>What MindScore AI does</h2>
+        <p>MindScore AI uses a machine learning model trained on student survey data. It looks at how your social media habits, study time, sleep, activity and stress fit together, then returns one number.</p>
+        <p>It is built for awareness and curiosity. It is not a test, and it cannot tell you how you feel or what you need. If you are struggling, please talk to someone you trust or a qualified professional.</p>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="how">
+      <div class="container">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__icon"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg></span>
+            <h3>1. Enter your information</h3>
+            <p>Share a few details about you, your social media use and your daily routine.</p>
+          </li>
+          <li class="step">
+            <span class="step__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>
+            <h3>2. AI analyzes your lifestyle</h3>
+            <p>Your answers go to the trained model, which compares them with patterns it has learned.</p>
+          </li>
+          <li class="step">
+            <span class="step__icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+            <h3>3. View your predicted score</h3>
+            <p>See your estimated score straight away, with a clear reminder of what it does and doesn't mean.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="predict">
+      <div class="container container--narrow">
+        <h2>Predict your score</h2>
+        <p class="section__sub">All fields are required. Hours can include decimals, like 5.5.</p>
+
+        <form id="predictForm" class="form" novalidate>
+          <fieldset class="card">
+            <legend>Personal information</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="Age">Age</label>
+                <input type="number" id="Age" name="Age" min="10" max="100" step="1" inputmode="numeric" placeholder="e.g. 21" required>
+                <small>Whole number from 10 to 100.</small><span class="error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="Gender">Gender</label>
+                <select id="Gender" name="Gender" required>
+                  <option value="" disabled selected>Select</option><option>Male</option><option>Female</option>
+                </select>
+                <small>Options match the model's training data.</small><span class="error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="Country">Country</label>
+                <select id="Country" name="Country" required>
+                  <option value="" disabled selected>Select</option>
+                  <option>Other</option><option>India</option><option>USA</option><option>Canada</option><option>Australia</option><option>UK</option><option>Germany</option><option>Mexico</option><option>Turkey</option><option>France</option>
+                </select>
+                <small>Pick "Other" if yours isn't listed.</small><span class="error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="Academic_Level">Academic level</label>
+                <select id="Academic_Level" name="Academic_Level" required>
+                  <option value="" disabled selected>Select</option><option>High School</option><option>Undergraduate</option><option>Graduate</option>
+                </select>
+                <small>Your current stage of study.</small><span class="error" aria-live="polite"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>Social media usage</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="Most_Used_Platform">Most used platform</label>
+                <select id="Most_Used_Platform" name="Most_Used_Platform" required>
+                  <option value="" disabled selected>Select</option>
+                  <option>Facebook</option><option>LinkedIn</option><option>Instagram</option><option>Snapchat</option><option>Twitter</option><option>YouTube</option><option>TikTok</option><option>LINE</option><option>KakaoTalk</option><option>VKontakte</option><option>WhatsApp</option><option>WeChat</option>
+                </select>
+                <small>The app you open most.</small><span class="error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="Purpose_Of_Use">Main purpose of use</label>
+                <select id="Purpose_Of_Use" name="Purpose_Of_Use" required>
+                  <option value="" disabled selected>Select</option><option>Networking</option><option>Education</option><option>Entertainment</option><option>News</option>
+                </select>
+                <small>Why you mostly use it.</small><span class="error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="Avg_Daily_Usage_Hours">Average daily usage (hours)</label>
+                <input type="number" id="Avg_Daily_Usage_Hours" name="Avg_Daily_Usage_Hours" min="0" max="24" step="any" inputmode="decimal" placeholder="e.g. 5.5" required>
+                <small>Check your phone's screen time report.</small><span class="error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="Daily_Unlocks">Daily phone unlocks</label>
+                <input type="number" id="Daily_Unlocks" name="Daily_Unlocks" min="0" step="1" inputmode="numeric" placeholder="e.g. 60" required>
+                <small>How many times you unlock your phone in a day.</small><span class="error" aria-live="polite"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>Lifestyle information</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="Study_Hours">Study hours per day</label>
+                <input type="number" id="Study_Hours" name="Study_Hours" min="0" max="24" step="any" inputmode="decimal" placeholder="e.g. 6" required>
+                <small>0 to 24 hours.</small><span class="error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="Physical_Activity_Hours">Physical activity hours per day</label>
+                <input type="number" id="Physical_Activity_Hours" name="Physical_Activity_Hours" min="0" max="24" step="any" inputmode="decimal" placeholder="e.g. 1" required>
+                <small>Exercise, sports, walking.</small><span class="error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="Sleep_Hours_Per_Night">Sleep hours per night</label>
+                <input type="number" id="Sleep_Hours_Per_Night" name="Sleep_Hours_Per_Night" min="0" max="24" step="any" inputmode="decimal" placeholder="e.g. 7" required>
+                <small>Your typical night.</small><span class="error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="Stress_Level">Stress level</label>
+                <select id="Stress_Level" name="Stress_Level" required>
+                  <option value="" disabled selected>Select</option><option>Low</option><option>Medium</option><option>High</option><option>Very High</option>
+                </select>
+                <small>How stressed you usually feel.</small><span class="error" aria-live="polite"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="alert" id="formAlert" role="alert" hidden></div>
+
+          <div class="form__actions">
+            <button type="submit" class="btn" id="submitBtn"><span class="spinner" aria-hidden="true"></span><span class="btn__label">Predict My Score</span></button>
+            <button type="reset" class="btn btn--ghost" id="resetBtn">Clear form</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section--tint results" id="results" hidden>
+      <div class="container container--narrow">
+        <div class="card result-card" tabindex="-1" id="resultCard">
+          <h2>Your predicted score</h2>
+          <div class="gauge">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="gauge__track" cx="100" cy="100" r="86"/>
+              <circle class="gauge__bar" id="gaugeBar" cx="100" cy="100" r="86"/>
+            </svg>
+            <div class="gauge__value"><span id="scoreValue">0</span></div>
+          </div>
+          <p class="result__text">Your model-predicted mental health score is <b id="scoreText"></b>.</p>
+          <p class="result__small">The ring is a visual aid only, drawn on a 0–100 scale. We don't assign a health category because the model's score range and meaning aren't defined.</p>
+          <p class="disclaimer">This is an AI-generated prediction for informational purposes only. It is not a clinical assessment or medical diagnosis.</p>
+          <div class="form__actions form__actions--center">
+            <button type="button" class="btn" id="againBtn">Predict Again</button>
+            <button type="button" class="btn btn--ghost" id="backBtn">Back to Form</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container">© <span id="year"></span> MindScore AI. For awareness only, not medical advice.</div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
