@@ -2,7 +2,7 @@
 "use strict";
 
 /* ---------- Configuration (change the backend URL here only) ---------- */
-const API_BASE_URL = "http://127.0.0.1:2200";
+const API_BASE_URL = "https://mental-health-score-3lhe.onrender.com";
 const PREDICT_ENDPOINT = `${API_BASE_URL}/predict`;
 const REQUEST_TIMEOUT_MS = 20000;
 const GAUGE_CIRCUMFERENCE = 2 * Math.PI * 86; // matches r=86 in the SVG
